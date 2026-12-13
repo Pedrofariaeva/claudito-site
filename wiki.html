@@ -19,6 +19,8 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:14px 24px;max-width:9
 .logo{font-weight:700;font-size:20px;color:var(--blue);text-decoration:none}
 nav a{color:var(--muted);text-decoration:none;font-size:14px}
 nav a:hover{color:var(--blue)}
+.langbtn{background:none;border:1px solid var(--line);border-radius:6px;color:var(--muted);font:inherit;font-size:13px;padding:3px 10px;cursor:pointer}
+.langbtn:hover{color:var(--blue);border-color:var(--blue)}
 nav .spacer{flex:1}
 .btn{display:inline-block;background:var(--blue);color:#fff!important;padding:9px 18px;border-radius:6px;font-weight:600;font-size:14px;text-decoration:none}
 header{padding:48px 0 24px}
@@ -41,7 +43,10 @@ footer a{color:var(--blue);text-decoration:none}
   <a class="logo" href="index.html">claudito</a>
   <a href="index.html#install">Install</a>
   <a href="index.html#tutorial">First 10 minutes</a>
+  <a href="vs.html">vs the market</a>
+  <a href="ethics.html">Manifesto</a>
   <a href="wiki.html"><b>Help</b></a>
+  <button class="langbtn" type="button" onclick="var f=location.pathname.split('/').pop()||'index.html',b=f.replace(/-(zh|pt)(?=\.html$)/,'');location.href=f===b?b.replace('.html','-zh.html'):f.indexOf('-zh')>0?b.replace('.html','-pt.html'):b">EN</button>
   <span class="spacer"></span>
   <a class="btn" href="https://github.com/Pedrofariaeva/claudito-releases/releases/latest">Releases</a>
 </div></nav>
@@ -55,7 +60,7 @@ footer a{color:var(--blue);text-decoration:none}
 
 <h2>Getting started</h2>
 
-<details><summary>What is claudito?</summary><div class="a">A free, open-source <b>command-line</b> assistant for academic research. It lives inside your project folder: it harvests papers from publisher databases, organises your BibTeX references, and builds your documents (LaTeX, Word, PDF). It is not a web app — this website is only the signpost; the tool runs in your terminal.</div></details>
+<details><summary>What is claudito?</summary><div class="a">A free, <b>local-first command-line tool</b> for academic research — not an AI agent and not a cloud service. It lives inside your project folder: it harvests papers from publisher databases, organises your BibTeX references, and builds your documents (LaTeX, Word, PDF). It is not a web app — this website is only the signpost; the tool runs in your terminal.</div></details>
 
 <details><summary>What do I need before installing?</summary><div class="a">Windows 10/11, macOS, or Linux, and five minutes. The one-line installer checks everything else itself and tells you if anything is missing.</div></details>
 
@@ -79,9 +84,27 @@ footer a{color:var(--blue);text-decoration:none}
 
 <details><summary>How do I update claudito?</summary><div class="a">Claudito checks for new releases and can update itself. You can always re-run the latest install line instead — your projects are never touched by an update.</div></details>
 
+<h2>The journal chooser</h2>
+
+<details><summary>How do I choose a journal for my paper?</summary><div class="a">In the Writer, click <code>Choose your publisher</code>. The chooser reads your paper and shows the 20 best-fit journals, each with its evidence beside it: JCR quartile, CAS partition (中科院分区), impact factor, how many times <b>you</b> cite it, and the fee situation. Rank up to five; the build — template, layout, citation style — follows rank 1 automatically.</div></details>
+
+<details><summary>What are the CAS and JCR columns?</summary><div class="a">The two indexation systems that count, side by side: <b>CAS</b> is the Chinese Academy of Sciences partition (中科院分区, 2025-03 edition — the final one published) and <b>JCR</b> is Clarivate's Journal Citation Reports quartile (2025). Every value names its source and edition — never a naked "Q1".</div></details>
+
+<details><summary>What is the "You cite" column?</summary><div class="a">How many times <b>you</b> cite each journal in this paper, counted from your own <code>[CITE:]</code> tags — not the journal's global citation count. A journal you already cite is usually a good fit for the next paper.</div></details>
+
+<details><summary>A journal rejected my paper — can I stop seeing it?</summary><div class="a">Yes. Click the <code>✕</code> at the end of its row: it moves to the <i>Rejected for this paper</i> strip with the date, hidden from suggestions for <b>this</b> paper only. Your other projects still see it, and you can restore it anytime.</div></details>
+
+<details><summary>What is acceptance-rates.csv?</summary><div class="a">A small file where community-reported acceptance rates live. When it exists, the chooser shows an <i>Acceptance %</i> column; your own submission outcomes feed it back over time.</div></details>
+
+<details><summary>How do I switch the language?</summary><div class="a">With the <b>EN · 中文 · PT</b> toggle — one language at a time, never mixed. Journal names stay in English: they are proper nouns.</div></details>
+
 <h2>Privacy and safety</h2>
 
-<details><summary>Does anything leave my computer?</summary><div class="a">Only literature-search queries go out, to the publisher databases you asked to search. Your text, your references and your builds stay on your machine. There is no account, no telemetry, no cloud.</div></details>
+<details><summary>Is claudito an AI agent?</summary><div class="a">No. It is a command-line tool that runs functions you ask for. Some functions consult a model to answer a question (does this abstract fit your query?). The model cannot execute functions, call APIs, or touch your full-text PDFs — claudito's own code performs every action. And it never writes the paper for you.</div></details>
+
+<details><summary>Does anything leave my computer?</summary><div class="a">Two things only, and both are your choice: (1) literature-search queries, to the publisher databases you asked to search; (2) if you personally connect a cloud model key (Kimi, Claude), titles and abstracts go to that provider as screening questions — never full text, and under that provider's terms for your account. With the default local models (Ollama), nothing leaves the machine at all. Your text, references, PDFs and builds stay on your machine or in your own private GitLab/Gitee. No account, no telemetry, no cloud.</div></details>
+
+<details><summary>Do team members share API keys?</summary><div class="a">Never. Each team member uses their own personal keys (publisher APIs, models). Keys are never shared or relayed by the tool. Team sync runs through each user's own private GitLab/Gitee account — claudito has no server and collects nothing. Updates flow one way: from the release page to you.</div></details>
 
 <details><summary>What happens if something goes wrong mid-edit?</summary><div class="a">Claudito archives <code>Project.txt</code> before every change — the <code>Project plan/archive/</code> folder is a full history of snapshots. You can always go back; nothing is ever overwritten without a copy.</div></details>
 
@@ -100,7 +123,7 @@ footer a{color:var(--blue);text-decoration:none}
 </div></main>
 
 <footer><div class="wrap">
-  <p><b>claudito</b> — academic research assistant · Free and open source</p>
+  <p><b>claudito</b> — Academic Research "Perfect Assistant" tool · 100% free · proprietary licence</p>
   <p><a href="index.html">Home</a> · <a href="https://github.com/Pedrofariaeva/claudito-releases/releases/latest">Latest release</a> · Developed by Pedro Faria, Hainan University 海南大学</p>
 </div></footer>
 

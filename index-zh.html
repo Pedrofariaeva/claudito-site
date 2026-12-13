@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudito — 再见 LaTeX。再见租用的服务。欢迎你，我美丽的科研助手。</title>
+<meta name="description" content="Claudito 是免费、本地优先的科研工作台，取代研究者租用的各种服务——选刊工具、LetPub 式期刊数据、云端 AI 助手、付费润色——更好，因为它读的是您的真实论文；更道德，因为您的手稿永远不离开您的电脑。EN · 中文 · PT。">
+<meta name="keywords" content="claudito, latex, 学术写作, 参考文献管理, bibtex, 选刊, letpub 替代, 中科院分区, JCR 分区, 系统综述, 科研工具, overleaf 替代">
+<link rel="canonical" href="https://claudito.org/index-zh.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f1c2e'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='bold' fill='%237fd0ff' text-anchor='middle'%3Eclt%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Claudito——科研服务市场卖的一切，免费做到，在您的电脑上">
+<meta property="og:description" content="本地优先的科研工作台：采集论文、用证据选刊（CAS + JCR）、一个主文档写作、生成 LaTeX/Word/PDF。无需账号。无跟踪。免费。">
+<meta property="og:url" content="https://claudito.org/index-zh.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Claudito",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "本地优先的学术科研工作台：论文采集、带 CAS/JCR 证据的选刊、BibTeX 参考文献管理、LaTeX/Word/PDF 构建、通过您自己的 GitLab/Gitee 团队同步。",
+  "url": "https://claudito.org/index-zh.html"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a2332;--muted:#5b6776;--blue:#274E88;--blue-soft:#e8eef7;
+  --line:#dde3ea;--bg:#f7f8fa;--card:#fff;
+  --navy:#0f1c2e;--navy2:#16294a;--sky:#7fd0ff;
+  --good:#137a43;--bad:#b91c1c;--gold:#92610e;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --serif:Charter,'Bitstream Charter',Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans',-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ── nav ─────────────────────────────────────────── */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:26px;padding:13px 24px}
+.logo{font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;letter-spacing:-.3px}
+.logo b{color:var(--blue)}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--blue)}
+nav .spacer{flex:1}
+.btn{display:inline-block;background:var(--blue);color:#fff!important;padding:10px 20px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;transition:background .15s}
+.btn:hover{background:#1d3d6b}
+.btn.ghost{background:transparent;color:var(--blue)!important;border:1px solid var(--blue)}
+.btn.ghost:hover{background:var(--blue-soft)}
+.btn.light{background:var(--sky);color:var(--navy)!important}
+.btn.light:hover{background:#a5ddff}
+.btn.ghost-light{background:transparent;color:#cfe3ff!important;border:1px solid rgba(207,227,255,.5)}
+.btn.ghost-light:hover{border-color:#fff;color:#fff!important}
+.langbtn{background:none;border:1px solid var(--line);border-radius:6px;color:var(--muted);font:inherit;font-size:13px;padding:3px 10px;cursor:pointer}
+.langbtn:hover{color:var(--blue);border-color:var(--blue)}
+
+/* ── hero (round-5 contract) ─────────────────────── */
+header.hero{background:linear-gradient(160deg,var(--navy) 0%,#16304f 70%,var(--blue) 130%);color:#fff;padding:62px 0 50px;position:relative;overflow:hidden}
+.hero .kicker{font-family:var(--mono);text-transform:uppercase;letter-spacing:2px;font-size:12px;color:var(--sky);margin-bottom:14px}
+.hero h1{font-family:var(--serif);font-size:40px;line-height:1.12;letter-spacing:-.5px;font-weight:600;color:#fff;margin:0 0 12px;max-width:860px}
+.hero h1 em{color:var(--sky);font-style:italic}
+.welcome{font-family:var(--serif);font-size:48px;color:var(--sky);letter-spacing:.02em;margin:14px 0 8px;font-weight:700;line-height:1.08}
+.welcome span{display:inline-block;opacity:0;transform:translateY(26px) scale(.92);animation:sing .7s cubic-bezier(.2,.9,.3,1.2) forwards,sway 3.2s ease-in-out 2.6s infinite alternate}
+body.still .welcome span{animation:none!important;opacity:1!important;transform:none!important}
+@keyframes sing{from{opacity:0;transform:translateY(26px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sway{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg) scale(1.012)}}
+.gifslot{margin:24px 0 8px;width:100%;max-width:760px;background:var(--navy);border:1px solid rgba(127,208,255,.5);border-radius:14px;overflow:hidden}
+.gifslot picture,.gifslot img{display:block;width:100%;height:auto}
+.byewall{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px;max-width:780px}
+.bye{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 15px;font-size:13.5px;color:#eef4fb;font-weight:400}
+.bye s{text-decoration:line-through;text-decoration-color:#ff6f61;text-decoration-thickness:1.5px}
+.freeline{font-size:22px;font-family:var(--serif);color:#fff;margin:20px 0 4px;max-width:760px;line-height:1.4}
+.freeline b{color:var(--sky)}
+.freelist{color:#c8d4e4;font-size:14px;margin:4px 0 0;max-width:800px;line-height:1.6}
+.hero p.sub{color:#b9c7d9;max-width:700px;font-size:14.5px;line-height:1.55;margin:16px 0 0}
+.hero p.sub b{color:#fff}
+.hero .cta{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+@media(max-width:700px){nav .wrap{flex-wrap:wrap;gap:8px 16px;padding:10px 18px}nav .spacer{display:none}.hero h1{font-size:30px}.welcome{font-size:32px}.gifslot{max-width:390px;margin-left:auto;margin-right:auto}}
+
+/* ── sections ────────────────────────────────────── */
+section{padding:56px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--card)}
+section.flush{border-top:0}
+.kick{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+h2{font-family:var(--serif);font-size:32px;letter-spacing:-.3px;margin-bottom:10px;font-weight:600}
+.lede{color:var(--muted);max-width:700px;margin-bottom:28px;font-size:16px;line-height:1.55}
+
+/* ── install ─────────────────────────────────────── */
+.install-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:800px){.install-grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;min-width:0}
+section.alt .card{background:var(--bg)}
+.card h3{font-size:17px;margin-bottom:12px}
+.pre-wrap{position:relative}
+pre{background:#101826;color:#d5e0ee;padding:14px 16px;border-radius:8px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.5;white-space:pre}
+.copy{position:absolute;top:8px;right:8px;background:#1d2c44;color:#9fb3cf;border:1px solid #2c3f5f;border-radius:6px;font-family:var(--mono);font-size:11px;padding:4px 10px;cursor:pointer}
+.copy:hover{color:#fff;border-color:#4a628a}
+.hint{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* ── feature tree (round-5 contract) ─────────────── */
+.tree{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+section.alt .tree{background:var(--bg)}
+.tnode{padding:16px 20px;border-bottom:1px solid var(--line)}
+.tnode:last-child{border-bottom:0}
+.tnode.root h3{margin:0 0 4px;font-size:18px;color:var(--navy)}
+.tnode.root .blurb{color:var(--muted);font-size:13px;margin:0 0 10px}
+.kids{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+@media(max-width:700px){.kids{grid-template-columns:1fr}}
+.kid{border-left:3px solid var(--blue-soft);padding:6px 12px}
+.kid b{font-size:13.5px}
+.kid span{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.45}
+.kid i,.bex{color:var(--blue)}
+.bex{font-size:12.5px;margin:0 0 8px}
+.tnode.branch h3{margin:0 0 6px;font-size:15.5px;color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips i{font-style:normal;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:4px 9px;font-size:12px;color:var(--ink)}
+section.alt .chips i{background:var(--card)}
+
+/* ── see-it-run terminal (round-5 contract) ──────── */
+.term{font-family:var(--mono);background:#0d1626;color:#d5e4f7;border-radius:12px;padding:16px 18px;font-size:12.8px;line-height:1.85;max-width:920px}
+.term .p{color:var(--sky);font-weight:600}
+.term .o{color:#8fa6c2}
+.term .hl{color:#ffd28f}
+.term .tl{opacity:0;animation:tlIn .4s ease forwards}
+body.still .term .tl{animation:none!important;opacity:1!important}
+@keyframes tlIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.video-note{margin-top:14px;font-size:14px;color:var(--muted)}
+.video-note code{font-family:var(--mono);background:var(--blue-soft);padding:1px 6px;border-radius:4px;font-size:13px}
+
+/* ── steps (kept tutorial) ───────────────────────── */
+ol.steps{list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px 16px 60px;position:relative;margin-bottom:12px;font-size:15px}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+ol.steps code{font-family:var(--mono);background:var(--blue-soft);padding:1px 6px;border-radius:4px;font-size:13.5px}
+
+/* ── charter-in-short cards ──────────────────────── */
+.feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.feat-grid{grid-template-columns:1fr}}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+section.alt .feat{background:var(--bg)}
+.feat h3{font-size:16px;margin-bottom:6px;color:var(--ink)}
+.feat p{font-size:14px;color:var(--muted)}
+.feat a{color:var(--blue)}
+
+/* ── stats (kept why-section) ────────────────────── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;text-align:center}
+section.alt .stat{background:var(--bg)}
+.stat .n{font-family:var(--serif);font-size:34px;color:var(--blue);font-weight:600;line-height:1.1}
+.stat .l{font-size:13.5px;color:var(--muted);margin-top:6px}
+
+/* ── explainer band + writer banner ──────────────── */
+.explainer{background:var(--blue-soft);border-radius:12px;padding:16px 20px;color:var(--ink);font-size:14.5px;line-height:1.55;max-width:880px}
+.explainer a{color:var(--blue)}
+.banner{background:linear-gradient(120deg,var(--blue),#1d3a66);border-radius:14px;padding:36px 40px;color:#e8eef7;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.banner .txt{flex:1;min-width:260px}
+.banner h3{font-family:var(--serif);font-size:24px;color:#fff;margin-bottom:6px;font-weight:600}
+.banner p{font-size:15px;color:#cfe3ff}
+
+/* ── footer ──────────────────────────────────────── */
+footer{background:var(--navy);color:#93a1b5;padding:44px 0 52px;font-size:14px}
+footer a{color:#cfe3ff;text-decoration:none}
+footer a:hover{color:#fff}
+footer .top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+footer .brand{font-weight:700;color:#fff;font-size:17px}
+.kw{font-size:12.5px;color:#5f7089;margin-top:18px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#">claudi<b>to</b></a>
+  <a href="#tree">功能</a>
+  <a href="vs-zh.html">对比市场</a>
+  <a href="ethics-zh.html">宣言</a>
+  <a href="#install">安装</a>
+  <a href="wiki-zh.html"><b>帮助</b></a>
+  <button class="langbtn" type="button" onclick="var f=location.pathname.split('/').pop()||'index.html',b=f.replace(/-(zh|pt)(?=\.html$)/,'');location.href=f===b?b.replace('.html','-zh.html'):f.indexOf('-zh')>0?b.replace('.html','-pt.html'):b">中文</button>
+  <span class="spacer"></span>
+  <a class="btn ghost" href="https://github.com/Pedrofariaeva/claudito-releases/releases/latest">版本发布</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <p class="kicker">命令行 · Windows · macOS · Linux · 100% 免费</p>
+  <h1>再见 LaTeX……<br><em>再见第三方服务……</em><br><em>再见无谓的工时和无聊的重复……</em></h1>
+  <p class="welcome"><span style="animation-delay:.05s">欢迎你</span> <span style="animation-delay:.30s">CLAUDITO，</span><br><span style="animation-delay:.65s">我</span> <span style="animation-delay:.85s">美丽的</span> <span style="animation-delay:1.10s">科研</span> <span style="animation-delay:1.40s">助手</span></p>
+  <div class="gifslot">
+    <picture class="entrance-animation">
+      <source media="(prefers-reduced-motion: reduce) and (max-width: 700px)" srcset="assets/claudito-entrance-mobile-poster.png" width="390" height="600">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/claudito-entrance-poster.png" width="960" height="540">
+      <source media="(max-width: 700px)" srcset="assets/claudito-entrance-mobile-v8.gif" width="390" height="600">
+      <img src="assets/claudito-entrance-v8.gif" width="960" height="540" alt="Claudito 欢迎动画：六个短场景，展示由您掌控的本地优先科研工作台。" fetchpriority="high" decoding="async">
+    </picture>
+  </div>
+  <div class="byewall">
+    <span class="bye"><s>LaTeX 苦战</s></span>
+    <span class="bye"><s>第三方服务费</s></span>
+    <span class="bye"><s>额外版税</s></span>
+    <span class="bye"><s>排版马拉松</s></span>
+    <span class="bye"><s>参考文献折腾</s></span>
+    <span class="bye"><s>要您上传论文的云端</s></span>
+    <span class="bye"><s>选刊靠猜</s></span>
+    <span class="bye"><s>重复性事务</s></span>
+  </div>
+  <p class="freeline">科研服务市场向您<b>出售</b>的一切，<b>Claudito 免费做到！</b></p>
+  <p class="freelist">——期刊数据与选刊工具 · 查重 · 拴上缰绳的 AI——听您指挥，绝不代替您 · 润色 · 翻译 · 排版 · 以及无人出售的东西：不再有 LaTeX，不再有参考文献折腾，不再有投稿猜测。</p>
+  <p class="sub">免费、本地优先、三语（EN · 中文 · Português），需要时随时在线。检索 <b>500 个出版商数据库</b>——Springer、Elsevier、IEEE、Scopus、Wiley、ACM 等——几秒钟生成您的 <b>LaTeX、Word 和 PDF</b>。还有两件付费人类仍做得更好的事？Claudito 会明说。</p>
+  <div class="cta"><a class="btn light" href="#install">安装 claudito</a><a class="btn ghost-light" href="#video">看它运行（真实流程）</a></div>
+</div></header>
+
+<section class="alt" id="install"><div class="wrap">
+  <p class="kick">安装</p>
+  <h2>一行命令，永远是最新版本。</h2>
+  <p class="lede">安装程序先尝试 GitHub，失败时自动回退到 GitLab 镜像。这些命令不带版本号，永远不会过期——而且 claudito 每次运行都会自动更新。</p>
+  <div class="install-grid">
+    <div class="card">
+      <h3>Windows（PowerShell）</h3>
+      <div class="pre-wrap">
+      <pre id="instWin">[Net.ServicePointManager]::SecurityProtocol='Tls12'; Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force; try { irm https://github.com/Pedrofariaeva/claudito-releases/releases/latest/download/install.ps1 | iex } catch { irm https://gitlab.com/Pedrofariaeva/claudito-releases/-/raw/main/install.ps1 | iex }</pre>
+      <button class="copy" data-target="instWin">复制</button>
+      </div>
+      <p class="hint">打开 PowerShell，粘贴，回车。安装完成后会自动打开 claudito。</p>
+    </div>
+    <div class="card">
+      <h3>macOS / Linux（终端）</h3>
+      <div class="pre-wrap">
+      <pre id="instMac">cd "$(mktemp -d)" && (curl -fsSL https://github.com/Pedrofariaeva/claudito-releases/releases/latest/download/claudito-macos.tar.gz -o claudito.tar.gz || curl -fsSL https://gitlab.com/Pedrofariaeva/claudito-releases/-/raw/main/claudito-macos.tar.gz -o claudito.tar.gz) && tar -xzf claudito.tar.gz && cd claudito-external-v* && ./install.sh</pre>
+      <button class="copy" data-target="instMac">复制</button>
+      </div>
+      <p class="hint">之后用 <code style="font-family:var(--mono)">clt</code> 启动 claudito。如果 <code style="font-family:var(--mono)">clt</code> 无法识别，请关闭终端并重新打开。</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="tree"><div class="wrap">
+  <p class="kick">功能树</p>
+  <h2>claudito 做的一切，按主题分类</h2>
+  <p class="lede">不是一张扁平的清单——而是一棵本体树。每个分支是一个主题；每片叶子都是今天就能用的功能，并附一个具体例子。</p>
+  <div class="tree">
+    <div class="tnode root">
+      <h3>写作 —— 旗舰</h3>
+      <p class="blurb">一个主文档变成一切：论文、Word 文件、LaTeX、幻灯片。以下所有功能都活在"写作"里。</p>
+      <div class="kids">
+        <div class="kid"><b>主文档</b><span>Project.txt 是唯一来源；以 // 开头的私密备注永远不会进入输出。<i>示例：一个文件 → main.pdf + main.docx + main.tex，41 秒，在您的 CPU 上。</i></span></div>
+        <div class="kid"><b>Writer 写作界面</b><span>同一文件上的 wiki 式编辑器。<i>示例：点击一个 [CITE:] 空位 → 分级面板给出 2 篇 5 级论文和 3 篇 4 级论文——绝不瞎猜。</i></span></div>
+        <div class="kid"><b>带证据的选刊器</b><span>最匹配的 20 刊。<i>示例：Automation in Construction——JCR Q1 · 中科院 1 区·Top · 您引用它 27 次 · 无强制费用，已在出版商页面核实。</i></span></div>
+        <div class="kid"><b>选定后自动排版</b><span>构建跟随第 1 位。<i>示例：选定期刊 → elsarticle 版式、其引用格式和 Word 模板自动应用——零手动排版。</i></span></div>
+        <div class="kid"><b>引用界面</b><span>带原文证据的分级推荐。<i>示例：2 篇 5 级 + 7 篇 4 级 → 恰好 5 条推荐，最优在前；没有引用的论断会就地标记。</i></span></div>
+        <div class="kid"><b>论文摘要</b><span>您采集的 PDF，在本地总结。<i>示例：132 篇已筛选 PDF → 锚定到您段落的一屏简报，在飞机上也能用。</i></span></div>
+        <div class="kid"><b>润色与翻译</b><span>贴合您的文风，本地运行。<i>示例：摘要 → EN · 中文 · PT，用您自己的语域，用于投稿信和会议。</i></span></div>
+        <div class="kid"><b>审稿回复跟踪</b><span>R1/R2 轮次。<i>示例：审稿人 2 的意见 → 您的回复 → Project.txt 中经核实的修改，双向关联。</i></span></div>
+      </div>
+    </div>
+    <div class="tnode branch">
+      <h3>文献 —— 检索与采集</h3>
+      <p class="bex">示例：<i>harvest "accessibility audit building codes" → 检索 500 个数据库 → 132 篇 PDF 经筛选、去重、带 BibTeX 标签、按主题归档后送达。</i></p>
+      <div class="chips"><i>500 个数据库</i><i>PDF 抓取与筛选</i><i>到达即去重</i><i>主题树</i><i>对您的 PDF 问答（本地）</i><i>摘要</i><i>法规/标准检索</i></div>
+    </div>
+    <div class="tnode branch">
+      <h3>参考文献 —— 驯服书目</h3>
+      <p class="bex">示例：<i>citations.bib 里有 3 个失效 DOI 和 2 个错误的期刊名 → 在期刊看到之前审计并修复。</i></p>
+      <div class="chips"><i>每篇论文一条 BibTeX</i><i>CSL 引用格式 → Word</i><i>restore-layout</i><i>参考文献审计</i><i>法规引用面板</i></div>
+    </div>
+    <div class="tnode branch">
+      <h3>团队 —— 异步、在线、基于 git 树</h3>
+      <p class="bex">示例：<i>队友的段落以 pull 的方式到达；您 push 自己的章节；每次保存都是项目 git 树上的一个 commit——像 GitHub，但没有实时打扰。</i></p>
+      <div class="chips"><i>更新像 GitHub 一样保存与推送</i><i>pull 接收</i><i>角色与署名证据</i><i>CRediT 声明</i><i>已配置团队的服务器同步通道</i><i>机构部署</i></div>
+    </div>
+    <div class="tnode branch">
+      <h3>项目 —— CLI 会话</h3>
+      <p class="bex">示例：<i>clt → new project → 向导问三个问题，您的实验笔记结构就建好了，从第一分钟起就有版本。</i></p>
+      <div class="chips"><i>新建项目 / 向导</i><i>版本与 git 树</i><i>作者贡献评分</i><i>健康检查</i><i>引导式首次运行</i></div>
+    </div>
+    <div class="tnode branch">
+      <h3>隐私 —— 写进代码的宣言</h3>
+      <p class="bex">示例：<i>在任意项目里输入 ethics——8 条承诺由执行它们的代码打印出来，而不是来自一个随时可改的网页。</i></p>
+      <div class="chips"><i>本地优先，可离线</i><i>单向云端 AI，用您自己的密钥</i><i>无遥测</i><i>8 条承诺</i></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt" id="video"><div class="wrap">
+  <p class="kick">看它运行</p>
+  <h2>真实的头五分钟</h2>
+  <p class="lede">下面的序列就是真实工作流，逐行呈现。每一行都是您可以照敲的命令。</p>
+  <div class="term" role="img" aria-label="真实 claudito 会话：创建项目、放入摘要、采集论文、编辑主文档、生成 PDF 与 Word、选择出版商、保存目标">
+    <div class="tl" style="animation-delay:0.25s"><span class="p">$ clt</span>  <span class="o">——Claudito 在您的研究文件夹中打开。无账号，无注册。</span></div>
+    <div class="tl" style="animation-delay:0.80s"><span class="p">$ new project</span>  <span class="o">——脚手架：Project plan/ · Documents/ · references/ · citations.bib</span></div>
+    <div class="tl" style="animation-delay:1.35s"><span class="p">→ 放入 abstract.txt</span>  <span class="o">——"摘要已登记——项目有了工作大脑"</span></div>
+    <div class="tl" style="animation-delay:1.90s"><span class="p">$ harvest "accessibility audit building codes"</span>  <span class="o">——500 个数据库 → PDF 经筛选、去重、带 BibTeX 标签送达</span></div>
+    <div class="tl" style="animation-delay:2.45s"><span class="o">编辑</span> <span class="p">Project plan/Project.txt</span>  <span class="o">——您的论文；// 行是私密备注</span></div>
+    <div class="tl" style="animation-delay:3.00s"><span class="p">$ build</span>  <span class="o">——main.pdf · main.docx · main.tex——几秒钟，在您的 CPU 上</span></div>
+    <div class="tl" style="animation-delay:3.55s"><span class="hl">Choose your publisher</span>  <span class="o">——最匹配的 20 刊：Automation in Construction · JCR Q1 · 中科院 1 区·Top · 您引用 27 次 · 无强制费用</span></div>
+    <div class="tl" style="animation-delay:4.10s"><span class="p">→ save target</span>  <span class="o">——模板、版式和引用格式跟随第 1 位。完成。</span></div>
+  </div>
+  <p class="video-note">该序列的真实录屏将在发布时替换此动画位。</p>
+</div></section>
+
+<section id="tutorial"><div class="wrap">
+  <p class="kick">上手</p>
+  <h2>五分钟完成您的第一个项目</h2>
+  <p class="lede">claudito 自带引导教程：它告诉您输入什么，然后核实这一步真的完成了。这就是首次运行的样子。</p>
+  <ol class="steps">
+    <li>打开终端（Windows 上用 PowerShell），输入 <code>clt</code>。Claudito 在您的文件夹里开启会话。</li>
+    <li>输入 <code>n</code> 新建项目。Claudito 创建结构——<code>Project plan/</code>、<code>Documents/</code>、<code>references/</code>——都在您的文件夹里。</li>
+    <li>Claudito 会建议下一步，比如把摘要放进 <code>Documents/abstract.txt</code>，并确认项目有了可用的摘要。</li>
+    <li>输入 <code>harvest</code> 加上您的主题。Claudito 在出版商数据库中做一次大检索，把论文下载到 <code>references/</code>，按主题整理，每篇附一条 BibTeX。</li>
+    <li>输入 <code>plan</code> 或 <code>project</code>，主文档就会打开——一个可读的文本文件。以 <code>//</code> 开头的行是私密备注，永远不会出现在输出里。</li>
+    <li>或者输入 <code>write</code>：打开一个干净的写作界面——无需保存。关闭时，LaTeX、PDF 和 Word 文件会自动生成。</li>
+    <li>需要幻灯片、图表或翻译？它们来自同一份主文本——您甚至可以用英文写作，而中国同事收到的是中文。</li>
+  </ol>
+</div></section>
+
+<section class="alt" id="charter"><div class="wrap">
+  <p class="kick">章程摘要</p>
+  <h2>模型负责回答。Claudito 负责执行。您负责决定。</h2>
+  <p class="lede">Claudito 不是 AI 智能体：它从不自行行动，也绝不替您写论文。完整的承诺见<a href="ethics-zh.html" style="color:var(--blue)">宣言——八条承诺，以代码履行</a>。</p>
+  <div class="feat-grid">
+    <div class="feat"><h3>默认使用本地模型</h3><p>筛选、分类和修改建议都通过 Ollama 在您自己的机器上运行——离线、零成本。可选的自带密钥云端模型（Kimi、Claude）只回答筛选问题：仅标题和摘要，绝不含全文。模型不能执行命令、调用 API 或读取您的 PDF。</p></div>
+    <div class="feat"><h3>单向设计</h3><p>没有 claudito 云端，没有账号系统，没有遥测——本网站没有计数器，也没有 cookie。更新单向流动——从发布页到您——您的任何信息都不会回传。团队同步只通往您自己的私有 GitLab/Gitee。</p></div>
+    <div class="feat"><h3>什么会离开这台机器</h3><p>只有元数据和摘要，且只发给您要求检索的出版商 API。全文 PDF 只在您的许可允许处下载，并留在您的机器或您自己的私有 GitLab/Gitee 上。您的标题和摘要绝不会用于训练任何人的模型。</p></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <p class="kick">claudito 为何存在</p>
+  <h2>机械性工作正在吞噬研究</h2>
+  <p class="lede">来自我们对完整科研周期的研究——<em>AI-Assisted Tools for Academic Researchers: A Full Automation Process</em>（预印本，2026）——及其记录的出处：</p>
+  <div class="stats">
+    <div class="stat"><div class="n">US$1.1B</div><div class="l">每年——为期刊重排论文的估计成本，以研究者自己的时间为代价</div></div>
+    <div class="stat"><div class="n">63.4M</div><div class="l">小时——仅生物医学领域一年内被同行评审吞没的时间</div></div>
+    <div class="stat"><div class="n">+121%</div><div class="l">2010–2024 年 Q1 期刊论文的增长，整体为 +84%——发表压力是真实的</div></div>
+    <div class="stat"><div class="n">58 / 85</div><div class="l">科研周期中 85 个流程里有 58 个是机械性的、可以自动化——其余 27 个留给研究者</div></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="explainer"><b>要证据，不要承诺。</b>任何竞争对手出售的每一项能力都是同一张表中的一行——共 54 行，按您上面看到的相同主题分组。Claudito 是唯一没有空缺的列，而且每个数字都注明来源与版本：<a href="vs-zh.html">查看这张表</a>。</div>
+</div></section>
+
+<section class="flush" style="padding-top:0"><div class="wrap">
+  <div class="banner">
+    <div class="txt">
+      <h3>还没准备好安装？在浏览器里试试 Writer。</h3>
+      <p>claudito 内置的写作页面——输入、点击引用，它就为您检索文献。这是在线样品；真正的 Writer 离线运行在您的电脑上。</p>
+    </div>
+    <a class="btn light" href="https://pedrofariaeva.github.io/claudito-releases/writer/try.html">打开 Writer 演示</a>
+  </div>
+  <div class="explainer" style="margin-top:14px"><b>实验室与机构部署。</b>需要在实验室内部电脑上部署 claudito，并对输出到个人电脑的内容进行管控——通过命令行或专门构建的界面？<a href="mailto:997111@hainanu.edu.cn">联系开发者</a>——这类部署与您共同完成，而非自行下载。</div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="top">
+    <div>
+      <p class="brand">claudito</p>
+      <p>100% 免费 · 专有源代码 · EN · ZH · PT · <a href="ethics-zh.html">宣言</a> · <a href="vs-zh.html">对比市场</a></p>
+    </div>
+    <div>
+      <p><a href="https://github.com/Pedrofariaeva/claudito-releases/releases/latest">最新版本</a> · <a href="https://gitlab.com/Pedrofariaeva/claudito-releases">GitLab 镜像</a> · <a href="wiki-zh.html">帮助 Wiki</a></p>
+      <p>开发者：Pedro Faria，海南大学 Hainan University</p>
+    </div>
+  </div>
+  <p class="kw">Claudito 帮助研究者完成 LaTeX 文档构建、BibTeX 参考文献管理、基于 CAS 与 JCR 数据的选刊、文献采集、系统综述组织和学术项目结构管理，支持 Windows、macOS 和 Linux。</p>
+</div></footer>
+
+<script>
+(function(){
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) document.body.classList.add('still');
+})();
+</script>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = document.getElementById(b.getAttribute('data-target'));
+    if (!t) return;
+    var done = function(){ b.textContent = '✓'; setTimeout(function(){ b.textContent = '复制'; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t.textContent).then(done, done);
+    } else {
+      var r = document.createRange(); r.selectNodeContents(t);
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { document.execCommand('copy'); } catch(e){}
+      s.removeAllRanges(); done();
+    }
+  });
+});
+</script>
+
+</body>
+</html>

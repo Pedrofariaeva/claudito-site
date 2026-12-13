@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claudito — Academic research assistant for LaTeX projects, references and systematic reviews</title>
-<meta name="description" content="Claudito is a free, open-source command-line assistant for academic research. It lives in your project folder: harvests papers from publishers, screens and organises BibTeX references, and builds your LaTeX, Word and PDF documents. Windows, macOS and Linux.">
-<meta name="keywords" content="claudito, latex, academic writing, reference management, bibtex, systematic review, research tools, bibliography, literature review automation">
+<title>Claudito — Goodbye LaTeX. Goodbye rented services. Welcome, my beautiful research assistant.</title>
+<meta name="description" content="Claudito is the free, local-first research workbench that replaces the services researchers rent — journal finders, LetPub-style journal data, cloud AI assistants, paid editing — better because it reads your actual paper, more ethical because your manuscript never leaves your machine. EN · 中文 · PT.">
+<meta name="keywords" content="claudito, latex, academic writing, reference management, bibtex, journal selection, letpub alternative, CAS partition, JCR quartile, systematic review, research tools, bibliography, literature review automation, overleaf, endnote, crixet, prism, typetex, papeeria, springer, elsevier, ieee, scopus">
 <link rel="canonical" href="https://claudito.org/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f1c2e'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='bold' fill='%237fd0ff' text-anchor='middle'%3Eclt%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Claudito — Academic research assistant">
-<meta property="og:description" content="Harvest papers, manage BibTeX references, build LaTeX/Word/PDF — from your project folder. Free and open source.">
+<meta property="og:title" content="Claudito — everything the research-services market sells, done free, on your machine">
+<meta property="og:description" content="Local-first research workbench: harvest papers, choose the journal with proof (CAS + JCR), write in one master document, build LaTeX/Word/PDF. No account. No tracking. Free.">
 <meta property="og:url" content="https://claudito.org/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
@@ -20,256 +21,377 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Windows, macOS, Linux",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "description": "Academic research assistant: paper harvesting, BibTeX reference management, LaTeX/Word/PDF document builds, team sync.",
+  "description": "Local-first academic research workbench: paper harvesting, journal chooser with CAS/JCR proof, BibTeX reference management, LaTeX/Word/PDF builds, team sync through your own GitLab/Gitee.",
   "url": "https://claudito.org/"
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1a2332;--muted:#5b6776;--blue:#274E88;--blue-soft:#e8eef7;--line:#dde3ea;--bg:#f7f8fa;--card:#fff;--mono:'IBM Plex Mono',monospace}
+:root{
+  --ink:#1a2332;--muted:#5b6776;--blue:#274E88;--blue-soft:#e8eef7;
+  --line:#dde3ea;--bg:#f7f8fa;--card:#fff;
+  --navy:#0f1c2e;--navy2:#16294a;--sky:#7fd0ff;
+  --good:#137a43;--bad:#b91c1c;--gold:#92610e;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --serif:Charter,'Bitstream Charter',Georgia,'Times New Roman',serif;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'IBM Plex Sans',-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-.wrap{max-width:960px;margin:0 auto;padding:0 24px}
-nav{border-bottom:1px solid var(--line);background:var(--card)}
-nav .wrap{display:flex;align-items:center;gap:24px;padding:14px 24px}
-.logo{font-weight:700;font-size:20px;color:var(--blue);text-decoration:none}
+body{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ── nav ─────────────────────────────────────────── */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:26px;padding:13px 24px}
+.logo{font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;letter-spacing:-.3px}
+.logo b{color:var(--blue)}
 nav a{color:var(--muted);text-decoration:none;font-size:14px}
 nav a:hover{color:var(--blue)}
 nav .spacer{flex:1}
-.btn{display:inline-block;background:var(--blue);color:#fff!important;padding:9px 18px;border-radius:6px;font-weight:600;font-size:14px;text-decoration:none}
+.btn{display:inline-block;background:var(--blue);color:#fff!important;padding:10px 20px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;transition:background .15s}
 .btn:hover{background:#1d3d6b}
 .btn.ghost{background:transparent;color:var(--blue)!important;border:1px solid var(--blue)}
-header.hero{padding:72px 0 48px;text-align:center}
-.hero h1{font-size:42px;line-height:1.15;letter-spacing:-0.5px}
-.hero h1 em{color:var(--blue);font-style:normal}
-.hero p.sub{max-width:640px;margin:18px auto 28px;font-size:18px;color:var(--muted)}
-.hero .cta{display:flex;gap:12px;justify-content:center}
-section{padding:48px 0;border-top:1px solid var(--line)}
-h2{font-size:28px;letter-spacing:-0.3px;margin-bottom:8px}
-.lede{color:var(--muted);max-width:640px;margin-bottom:28px}
-.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#101826;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px}
-.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video-frame .play{width:72px;height:72px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center}
-.video-frame .play svg{margin-left:5px}
-.video-frame .cap{color:#93a1b5;font-size:14px}
-.video-note{margin-top:12px;font-size:14px;color:var(--muted)}
-.video-note code{font-family:var(--mono);background:var(--blue-soft);padding:1px 6px;border-radius:4px;font-size:13px}
-.term{background:#0d1420;border-radius:10px;overflow:hidden;box-shadow:0 12px 40px rgba(16,24,40,.25)}
-.term-bar{display:flex;align-items:center;gap:7px;background:#182234;padding:10px 14px}
-.term-bar .dot{width:11px;height:11px;border-radius:50%}
-.term-bar .r{background:#ff5f57}.term-bar .y{background:#febc2e}.term-bar .g{background:#28c840}
-.term-title{margin-left:8px;color:#7c8aa0;font-family:var(--mono);font-size:12px}
-.term-body{padding:18px 20px;height:392px;overflow:hidden;font-family:var(--mono);font-size:13.5px;line-height:1.65;color:#c9d6e8}
-.term-body .tl{white-space:pre-wrap;word-break:break-word}
-.term-body .prompt{color:#28c840;font-weight:600}
-.term-body .dim{color:#6d7d94}
-.term-body .ok{color:#3ddc84}
-.term-body .hi{color:#ffc978}
-.cursor{display:inline-block;width:8px;height:15px;background:#c9d6e8;vertical-align:-2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-@media(max-width:700px){.term-body{font-size:11px;height:340px;padding:14px}}
+.btn.ghost:hover{background:var(--blue-soft)}
+.btn.light{background:var(--sky);color:var(--navy)!important}
+.btn.light:hover{background:#a5ddff}
+.btn.ghost-light{background:transparent;color:#cfe3ff!important;border:1px solid rgba(207,227,255,.5)}
+.btn.ghost-light:hover{border-color:#fff;color:#fff!important}
+.langbtn{background:none;border:1px solid var(--line);border-radius:6px;color:var(--muted);font:inherit;font-size:13px;padding:3px 10px;cursor:pointer}
+.langbtn:hover{color:var(--blue);border-color:var(--blue)}
+
+/* ── hero (round-5 contract) ─────────────────────── */
+header.hero{background:linear-gradient(160deg,var(--navy) 0%,#16304f 70%,var(--blue) 130%);color:#fff;padding:62px 0 50px;position:relative;overflow:hidden}
+.hero .kicker{font-family:var(--mono);text-transform:uppercase;letter-spacing:2px;font-size:12px;color:var(--sky);margin-bottom:14px}
+.hero h1{font-family:var(--serif);font-size:40px;line-height:1.12;letter-spacing:-.5px;font-weight:600;color:#fff;margin:0 0 12px;max-width:860px}
+.hero h1 em{color:var(--sky);font-style:italic}
+.welcome{font-family:var(--serif);font-size:48px;color:var(--sky);letter-spacing:.02em;margin:14px 0 8px;font-weight:700;line-height:1.08}
+.welcome span{display:inline-block;opacity:0;transform:translateY(26px) scale(.92);animation:sing .7s cubic-bezier(.2,.9,.3,1.2) forwards,sway 3.2s ease-in-out 2.6s infinite alternate}
+body.still .welcome span{animation:none!important;opacity:1!important;transform:none!important}
+@keyframes sing{from{opacity:0;transform:translateY(26px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sway{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg) scale(1.012)}}
+.gifslot{margin:24px 0 8px;width:100%;max-width:760px;background:var(--navy);border:1px solid rgba(127,208,255,.5);border-radius:14px;overflow:hidden}
+.gifslot picture,.gifslot img{display:block;width:100%;height:auto}
+.byewall{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px;max-width:780px}
+.bye{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 15px;font-size:13.5px;color:#eef4fb;font-weight:400}
+.bye s{text-decoration:line-through;text-decoration-color:#ff6f61;text-decoration-thickness:1.5px}
+.freeline{font-size:22px;font-family:var(--serif);color:#fff;margin:20px 0 4px;max-width:760px;line-height:1.4}
+.freeline b{color:var(--sky)}
+.freelist{color:#c8d4e4;font-size:14px;margin:4px 0 0;max-width:800px;line-height:1.6}
+.hero p.sub{color:#b9c7d9;max-width:700px;font-size:14.5px;line-height:1.55;margin:16px 0 0}
+.hero p.sub b{color:#fff}
+.hero .cta{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+@media(max-width:700px){nav .wrap{flex-wrap:wrap;gap:8px 16px;padding:10px 18px}nav .spacer{display:none}.hero h1{font-size:30px}.welcome{font-size:32px}.gifslot{max-width:390px;margin-left:auto;margin-right:auto}}
+
+/* ── sections ────────────────────────────────────── */
+section{padding:56px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--card)}
+section.flush{border-top:0}
+.kick{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+h2{font-family:var(--serif);font-size:32px;letter-spacing:-.3px;margin-bottom:10px;font-weight:600}
+.lede{color:var(--muted);max-width:700px;margin-bottom:28px;font-size:16px;line-height:1.55}
+
+/* ── install ─────────────────────────────────────── */
 .install-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-@media(max-width:700px){.install-grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;min-width:0}
-.card h3{font-size:17px;margin-bottom:10px}
+@media(max-width:800px){.install-grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;min-width:0}
+section.alt .card{background:var(--bg)}
+.card h3{font-size:17px;margin-bottom:12px}
+.pre-wrap{position:relative}
 pre{background:#101826;color:#d5e0ee;padding:14px 16px;border-radius:8px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.5;white-space:pre}
+.copy{position:absolute;top:8px;right:8px;background:#1d2c44;color:#9fb3cf;border:1px solid #2c3f5f;border-radius:6px;font-family:var(--mono);font-size:11px;padding:4px 10px;cursor:pointer}
+.copy:hover{color:#fff;border-color:#4a628a}
 .hint{font-size:13px;color:var(--muted);margin-top:10px}
-.feat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-@media(max-width:700px){.feat-grid{grid-template-columns:1fr}}
-.feat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
-.feat h3{font-size:16px;margin-bottom:6px;color:var(--blue)}
-.feat p{font-size:14.5px;color:var(--muted)}
+
+/* ── feature tree (round-5 contract) ─────────────── */
+.tree{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+section.alt .tree{background:var(--bg)}
+.tnode{padding:16px 20px;border-bottom:1px solid var(--line)}
+.tnode:last-child{border-bottom:0}
+.tnode.root h3{margin:0 0 4px;font-size:18px;color:var(--navy)}
+.tnode.root .blurb{color:var(--muted);font-size:13px;margin:0 0 10px}
+.kids{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+@media(max-width:700px){.kids{grid-template-columns:1fr}}
+.kid{border-left:3px solid var(--blue-soft);padding:6px 12px}
+.kid b{font-size:13.5px}
+.kid span{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.45}
+.kid i,.bex{color:var(--blue)}
+.bex{font-size:12.5px;margin:0 0 8px}
+.tnode.branch h3{margin:0 0 6px;font-size:15.5px;color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips i{font-style:normal;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:4px 9px;font-size:12px;color:var(--ink)}
+section.alt .chips i{background:var(--card)}
+
+/* ── see-it-run terminal (round-5 contract) ──────── */
+.term{font-family:var(--mono);background:#0d1626;color:#d5e4f7;border-radius:12px;padding:16px 18px;font-size:12.8px;line-height:1.85;max-width:920px}
+.term .p{color:var(--sky);font-weight:600}
+.term .o{color:#8fa6c2}
+.term .hl{color:#ffd28f}
+.term .tl{opacity:0;animation:tlIn .4s ease forwards}
+body.still .term .tl{animation:none!important;opacity:1!important}
+@keyframes tlIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.video-note{margin-top:14px;font-size:14px;color:var(--muted)}
+.video-note code{font-family:var(--mono);background:var(--blue-soft);padding:1px 6px;border-radius:4px;font-size:13px}
+
+/* ── steps (kept tutorial) ───────────────────────── */
 ol.steps{list-style:none;counter-reset:s}
-ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px 16px 58px;position:relative;margin-bottom:12px;font-size:15px}
-ol.steps li::before{content:counter(s);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px 16px 60px;position:relative;margin-bottom:12px;font-size:15px}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
 ol.steps code{font-family:var(--mono);background:var(--blue-soft);padding:1px 6px;border-radius:4px;font-size:13.5px}
-footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:14px}
-footer a{color:var(--blue);text-decoration:none}
-.kw{font-size:13px;color:var(--muted);margin-top:20px}
+
+/* ── charter-in-short cards ──────────────────────── */
+.feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.feat-grid{grid-template-columns:1fr}}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+section.alt .feat{background:var(--bg)}
+.feat h3{font-size:16px;margin-bottom:6px;color:var(--ink)}
+.feat p{font-size:14px;color:var(--muted)}
+.feat a{color:var(--blue)}
+
+/* ── stats (kept why-section) ────────────────────── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;text-align:center}
+section.alt .stat{background:var(--bg)}
+.stat .n{font-family:var(--serif);font-size:34px;color:var(--blue);font-weight:600;line-height:1.1}
+.stat .l{font-size:13.5px;color:var(--muted);margin-top:6px}
+
+/* ── explainer band + writer banner ──────────────── */
+.explainer{background:var(--blue-soft);border-radius:12px;padding:16px 20px;color:var(--ink);font-size:14.5px;line-height:1.55;max-width:880px}
+.explainer a{color:var(--blue)}
+.banner{background:linear-gradient(120deg,var(--blue),#1d3a66);border-radius:14px;padding:36px 40px;color:#e8eef7;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.banner .txt{flex:1;min-width:260px}
+.banner h3{font-family:var(--serif);font-size:24px;color:#fff;margin-bottom:6px;font-weight:600}
+.banner p{font-size:15px;color:#cfe3ff}
+
+/* ── footer ──────────────────────────────────────── */
+footer{background:var(--navy);color:#93a1b5;padding:44px 0 52px;font-size:14px}
+footer a{color:#cfe3ff;text-decoration:none}
+footer a:hover{color:#fff}
+footer .top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+footer .brand{font-weight:700;color:#fff;font-size:17px}
+.kw{font-size:12.5px;color:#5f7089;margin-top:18px}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
-  <a class="logo" href="#">claudito</a>
-  <a href="#video">Video</a>
+  <a class="logo" href="#">claudi<b>to</b></a>
+  <a href="#tree">Features</a>
+  <a href="vs.html">vs the market</a>
+  <a href="ethics.html">Manifesto</a>
   <a href="#install">Install</a>
-  <a href="#tutorial">First 10 minutes</a>
-  <a href="#features">What it does</a>
   <a href="wiki.html"><b>Help</b></a>
+  <button class="langbtn" type="button" onclick="var f=location.pathname.split('/').pop()||'index.html',b=f.replace(/-(zh|pt)(?=\.html$)/,'');location.href=f===b?b.replace('.html','-zh.html'):f.indexOf('-zh')>0?b.replace('.html','-pt.html'):b">EN</button>
   <span class="spacer"></span>
   <a class="btn ghost" href="https://github.com/Pedrofariaeva/claudito-releases/releases/latest">Releases</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <h1>Your research project,<br><em>organised by an assistant</em><br>that lives in the folder</h1>
-  <p class="sub">Claudito is a free, open-source <b>command-line</b> assistant for academic research — no web app, no account, no cloud. It harvests papers from publishers, screens and organises your BibTeX references, and builds your LaTeX, Word and PDF documents — inside your project folder, under your control.</p>
-  <div class="cta">
-    <a class="btn" href="#install">Install claudito</a>
-    <a class="btn ghost" href="#video">Watch the 3-minute run</a>
+  <p class="kicker">Command-line · Windows · macOS · Linux · 100% free</p>
+  <h1>Goodbye LaTeX…<br><em>Goodbye third-party services…</em><br><em>Goodbye nonsense hours and boring repetitive…</em></h1>
+  <p class="welcome"><span style="animation-delay:.05s">WELCOME</span> <span style="animation-delay:.30s">CLAUDITO,</span><br><span style="animation-delay:.65s">MY</span> <span style="animation-delay:.85s">BEAUTIFUL</span> <span style="animation-delay:1.10s">RESEARCH</span> <span style="animation-delay:1.40s">ASSISTANT</span></p>
+  <div class="gifslot">
+    <picture class="entrance-animation">
+      <source media="(prefers-reduced-motion: reduce) and (max-width: 700px)" srcset="assets/claudito-entrance-mobile-poster.png" width="390" height="600">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/claudito-entrance-poster.png" width="960" height="540">
+      <source media="(max-width: 700px)" srcset="assets/claudito-entrance-mobile-v8.gif" width="390" height="600">
+      <img src="assets/claudito-entrance-v8.gif" width="960" height="540" alt="Claudito entrance: six short scenes showing a local-first research workspace where you stay in command." fetchpriority="high" decoding="async">
+    </picture>
   </div>
+  <div class="byewall">
+    <span class="bye"><s>LaTeX wrestling</s></span>
+    <span class="bye"><s>third-party service fees</s></span>
+    <span class="bye"><s>extra royalties</s></span>
+    <span class="bye"><s>formatting marathons</s></span>
+    <span class="bye"><s>reference juggling</s></span>
+    <span class="bye"><s>upload-your-paper clouds</s></span>
+    <span class="bye"><s>journal guesswork</s></span>
+    <span class="bye"><s>repetitive task work</s></span>
+  </div>
+  <p class="freeline">Everything the research-services market <b>sells</b> to you, <b>Claudito does it for free!</b></p>
+  <p class="freelist">— journal data and finders · similarity checks · AI on a leash — under your command, never instead of you · editing · translation · formatting · and what nobody sells: no more LaTeX, no more reference juggling, no more submission guesswork.</p>
+  <p class="sub">Free, local-first, trilingual (EN · Chinese · Portuguese), online whenever you want it. Searches <b>500 publisher databases</b> — Springer, Elsevier, IEEE, Scopus, Wiley, ACM and more — builds your <b>LaTeX, Word and PDF</b> in seconds. And the two things a paid human still does better? Claudito says so, plainly.</p>
+  <div class="cta"><a class="btn light" href="#install">Install claudito</a><a class="btn ghost-light" href="#video">See it run (real capture)</a></div>
 </div></header>
 
-<section id="video"><div class="wrap">
-  <h2>See it run</h2>
-  <p class="lede">Install to first PDF in three minutes — no configuration, no accounts.</p>
-
-  <!-- ══════════════════════════════════════════════════════════════
-       VIDEO SLOT — the animated terminal below is a stand-in. When the
-       real video is recorded: upload to YouTube, delete the .term block
-       and the <script> at the bottom of this file, and put here:
-
-       <div class="video-frame">
-         <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
-                 title="How to install and run claudito"
-                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                 allowfullscreen></iframe>
-       </div>
-       ══════════════════════════════════════════════════════════════ -->
-  <div class="term" id="termDemo" role="img" aria-label="Simulated terminal session: installing a project, harvesting papers, building PDF, Word and slides with plain commands">
-    <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">my-research — clt</span></div>
-    <div class="term-body" id="termBody"></div>
-  </div>
-  <p class="video-note">Live simulation of a real <code>clt</code> session — you type plain commands, claudito handles LaTeX, Word, slides and every format. A recorded video will replace this.</p>
-</div></section>
-
-<section id="install"><div class="wrap">
-  <h2>Install</h2>
-  <p class="lede">One line. The installer tries GitHub first and falls back to the GitLab mirror automatically — use whichever line matches your platform.</p>
+<section class="alt" id="install"><div class="wrap">
+  <p class="kick">Install</p>
+  <h2>One line. Always the newest version.</h2>
+  <p class="lede">The installer tries GitHub first and falls back to the GitLab mirror automatically. These commands carry no version number, so they never go out of date — and claudito updates itself on every run.</p>
   <div class="install-grid">
     <div class="card">
       <h3>Windows (PowerShell)</h3>
-      <pre>[Net.ServicePointManager]::SecurityProtocol='Tls12'; Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force; try { irm https://github.com/Pedrofariaeva/claudito-releases/releases/download/vX.Y.Z/install.ps1 | iex } catch { irm https://gitlab.com/Pedrofariaeva/claudito-releases/-/raw/main/install.ps1 | iex }</pre>
-      <p class="hint">Replace <b>vX.Y.Z</b> with the version shown on the <a href="https://github.com/Pedrofariaeva/claudito-releases/releases/latest">latest release page</a>.</p>
+      <div class="pre-wrap">
+      <pre id="instWin">[Net.ServicePointManager]::SecurityProtocol='Tls12'; Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force; try { irm https://github.com/Pedrofariaeva/claudito-releases/releases/latest/download/install.ps1 | iex } catch { irm https://gitlab.com/Pedrofariaeva/claudito-releases/-/raw/main/install.ps1 | iex }</pre>
+      <button class="copy" data-target="instWin">copy</button>
+      </div>
+      <p class="hint">Open PowerShell, paste, Enter. The installer opens claudito when it finishes.</p>
     </div>
     <div class="card">
       <h3>macOS / Linux (Terminal)</h3>
-      <pre>(curl -fsSL https://github.com/Pedrofariaeva/claudito-releases/releases/download/vX.Y.Z/claudito-external-vX.Y.Z-macos.tar.gz -o claudito.tar.gz || curl -fsSL https://gitlab.com/Pedrofariaeva/claudito-releases/-/raw/main/claudito-macos.tar.gz -o claudito.tar.gz) && tar -xzf claudito.tar.gz && cd claudito-external-vX.Y.Z && ./install.sh</pre>
-      <p class="hint">Same here — <b>vX.Y.Z</b> comes from the <a href="https://github.com/Pedrofariaeva/claudito-releases/releases/latest">latest release page</a>.</p>
+      <div class="pre-wrap">
+      <pre id="instMac">cd "$(mktemp -d)" && (curl -fsSL https://github.com/Pedrofariaeva/claudito-releases/releases/latest/download/claudito-macos.tar.gz -o claudito.tar.gz || curl -fsSL https://gitlab.com/Pedrofariaeva/claudito-releases/-/raw/main/claudito-macos.tar.gz -o claudito.tar.gz) && tar -xzf claudito.tar.gz && cd claudito-external-v* && ./install.sh</pre>
+      <button class="copy" data-target="instMac">copy</button>
+      </div>
+      <p class="hint">Afterwards, start claudito with <code style="font-family:var(--mono)">clt</code>. If <code style="font-family:var(--mono)">clt</code> is not recognised, close the terminal and open a new one.</p>
     </div>
   </div>
 </div></section>
 
-<section id="tutorial"><div class="wrap">
-  <h2>The first 10 minutes</h2>
-  <p class="lede">Claudito ships with a guided tutorial: it tells you what to type, then checks that it actually happened. This is the shape of a first run.</p>
-  <ol class="steps">
-    <li>Open a terminal inside your research folder and type <code>clt</code>. Claudito starts a session there.</li>
-    <li>Type <code>new project</code>. Claudito creates the project structure: <code>Project plan/</code>, <code>Documents/</code>, <code>references/</code>.</li>
-    <li>Drop your abstract into <code>Documents/abstract.txt</code>. Claudito confirms the project now has a working abstract.</li>
-    <li>Type <code>harvest</code> with your topic. Claudito searches the publisher databases and downloads the papers into <code>references/</code>, organised by theme, with a BibTeX entry for each.</li>
-    <li>Edit <code>Project plan/Project.txt</code> — the master document. Lines starting with <code>//</code> are private notes that never appear in the output.</li>
-    <li>Type <code>build</code>. Claudito compiles the plan into PDF, Word and LaTeX under <code>latex/</code>.</li>
-  </ol>
-</div></section>
-
-<section id="features"><div class="wrap">
-  <h2>What it does</h2>
-  <p class="lede">Built by a working researcher, for the parts of research that eat your evenings.</p>
-  <div class="feat-grid">
-    <div class="feat"><h3>Harvest the literature</h3><p>Searches publisher databases (Scopus, ScienceDirect, Springer, IEEE, ACM, Wiley…) and downloads papers into a library organised by theme — not a downloads-folder pile.</p></div>
-    <div class="feat"><h3>Tame the references</h3><p>Every paper gets a clean BibTeX entry. Duplicates are merged, junk is screened out, and the curated shortlist stays separate from the harvested pool.</p></div>
-    <div class="feat"><h3>One master document</h3><p>Your plan, report or paper lives in a single readable text file. Claudito builds the LaTeX, the PDF and the Word file from it — always in sync, always reproducible.</p></div>
-    <div class="feat"><h3>The Writer</h3><p>A local writing window where you write plain text and pick a journal or conference template — claudito applies the publisher's formatting. You never touch a style rule.</p></div>
-    <div class="feat"><h3>Slides from the same text</h3><p>One command turns the master document into a presentation deck. Same content, another format, no PowerPoint.</p></div>
-    <div class="feat"><h3>Teams without tears</h3><p>Invite collaborators, share the project, and sync between machines. Every session is logged; every change is archived before it happens.</p></div>
-    <div class="feat"><h3>A guided first run</h3><p>The built-in tutorial walks you through the first project step by step and checks each step is really done — no manual required.</p></div>
-    <div class="feat"><h3>Free and open</h3><p>No accounts, no subscriptions, no cloud lock-in. Your project stays a plain folder you can zip, git, or carry on a USB stick.</p></div>
-    <div class="feat"><h3>Lab &amp; institutional setups</h3><p>Need claudito across internal lab computers, with controlled outputs to personal machines — through the CLI or a dedicated interface? <a href="mailto:997111@hainanu.edu.cn" style="color:var(--blue)">Contact the owner</a> — setup like this is done together with you, not downloaded.</p></div>
+<section id="tree"><div class="wrap">
+  <p class="kick">The feature tree</p>
+  <h2>Everything claudito does, by topic</h2>
+  <p class="lede">Not a flat list — an ontology. Each branch is a topic; each leaf is a feature you can use today, with a concrete example.</p>
+  <div class="tree">
+    <div class="tnode root">
+      <h3>WRITE — the flagship</h3>
+      <p class="blurb">One master document becomes everything: paper, Word file, LaTeX, slides. Everything below lives inside Write.</p>
+      <div class="kids">
+        <div class="kid"><b>Master document</b><span>Project.txt as the single source; private // notes never reach the output. <i>Example: one file → main.pdf + main.docx + main.tex in 41 s, on your CPU.</i></span></div>
+        <div class="kid"><b>The Writer</b><span>A wiki-style editor over the same file. <i>Example: click a [CITE:] slot → the graded panel offers the 2 papers at grade 5 and the first 3 at grade 4 — never a guess.</i></span></div>
+        <div class="kid"><b>Journal chooser with proof</b><span>The 20 best fit. <i>Example: Automation in Construction — JCR Q1 · CAS 1·Top · you cite it 27× · no mandatory fee, verified on the publisher page.</i></span></div>
+        <div class="kid"><b>Auto-formatting after the pick</b><span>The build follows rank 1. <i>Example: choose the journal → elsarticle layout, its citation style and Word template applied — zero manual formatting.</i></span></div>
+        <div class="kid"><b>The Cite interface</b><span>Graded proposals with verbatim evidence. <i>Example: 2× grade 5 + 7× grade 4 → exactly 5 proposals, best first; a claim without a reference is flagged in place.</i></span></div>
+        <div class="kid"><b>Paper summaries</b><span>Your harvested PDFs, summarised locally. <i>Example: 132 screened PDFs → one-screen briefs anchored to your paragraphs, usable on a plane.</i></span></div>
+        <div class="kid"><b>Polish &amp; translate</b><span>Style-anchored, local. <i>Example: abstract → EN · 中文 · PT in your own register, for the cover letter and the conference.</i></span></div>
+        <div class="kid"><b>Review-response tracking</b><span>R1/R2 rounds. <i>Example: reviewer 2's comment → your response → the verified change in Project.txt, linked both ways.</i></span></div>
+      </div>
+    </div>
+    <div class="tnode branch">
+      <h3>LITERATURE — search &amp; harvest</h3>
+      <p class="bex">Example: <i>harvest "accessibility audit building codes" → 500 databases swept → 132 PDFs arrive screened, deduplicated, BibTeX-tagged, filed by theme.</i></p>
+      <div class="chips"><i>500 databases</i><i>PDF fetch &amp; screening</i><i>dedup on arrival</i><i>subject tree</i><i>Q&amp;A over your PDFs (local)</i><i>summaries</i><i>legal/standards search</i></div>
+    </div>
+    <div class="tnode branch">
+      <h3>REFERENCES — tame the bibliography</h3>
+      <p class="bex">Example: <i>citations.bib with 3 broken DOIs and 2 wrong journal names → audited and repaired before the journal sees it.</i></p>
+      <div class="chips"><i>BibTeX per paper</i><i>CSL citation styles → Word</i><i>restore-layout</i><i>reference audits</i><i>legal citations panel</i></div>
+    </div>
+    <div class="tnode branch">
+      <h3>TEAMS — asynchronous, online, over a git tree</h3>
+      <p class="bex">Example: <i>your teammate's paragraph arrives as a pull; you push your section; every save is a commit on the project's git tree — like GitHub, minus the real-time chatter.</i></p>
+      <div class="chips"><i>updates saved &amp; pushed like GitHub</i><i>pull to receive</i><i>roles &amp; authorship evidence</i><i>CRediT declarations</i><i>server sync channel for configured teams</i><i>institutional setups</i></div>
+    </div>
+    <div class="tnode branch">
+      <h3>PROJECT — the CLI session</h3>
+      <p class="bex">Example: <i>clt → new project → the wizard asks three questions and your lab notebook structure exists, versioned from the first minute.</i></p>
+      <div class="chips"><i>new project / wizard</i><i>versions &amp; git tree</i><i>authors scoring</i><i>health checks</i><i>guided first run</i></div>
+    </div>
+    <div class="tnode branch">
+      <h3>PRIVACY — the manifesto, in code</h3>
+      <p class="bex">Example: <i>type ethics in any project — the 8 commitments print from the code that enforces them, not from a web page that can change.</i></p>
+      <div class="chips"><i>local-first, offline-capable</i><i>one-way cloud AI, your own key</i><i>no telemetry</i><i>8 commitments</i></div>
+    </div>
   </div>
 </div></section>
 
+<section class="alt" id="video"><div class="wrap">
+  <p class="kick">See it run</p>
+  <h2>The first five minutes, as they really happen</h2>
+  <p class="lede">The sequence below is the real workflow, line by line. Every typed line is a command you can replay.</p>
+  <div class="term" role="img" aria-label="Real claudito session: create a project, drop the abstract, harvest papers, edit the master document, build PDF and Word, choose the publisher, save the target">
+    <div class="tl" style="animation-delay:0.25s"><span class="p">$ clt</span>  <span class="o">— Claudito opens in your research folder. No account, no sign-up.</span></div>
+    <div class="tl" style="animation-delay:0.80s"><span class="p">$ new project</span>  <span class="o">— scaffold: Project plan/ · Documents/ · references/ · citations.bib</span></div>
+    <div class="tl" style="animation-delay:1.35s"><span class="p">→ drop abstract.txt</span>  <span class="o">— "abstract registered — the project has a working brain"</span></div>
+    <div class="tl" style="animation-delay:1.90s"><span class="p">$ harvest "accessibility audit building codes"</span>  <span class="o">— 500 databases → PDFs land screened, deduplicated, BibTeX-tagged</span></div>
+    <div class="tl" style="animation-delay:2.45s"><span class="o">edit</span> <span class="p">Project plan/Project.txt</span>  <span class="o">— your paper; // lines are private notes</span></div>
+    <div class="tl" style="animation-delay:3.00s"><span class="p">$ build</span>  <span class="o">— main.pdf · main.docx · main.tex — seconds, on your CPU</span></div>
+    <div class="tl" style="animation-delay:3.55s"><span class="hl">Choose your publisher</span>  <span class="o">— the 20 best fit: Automation in Construction · JCR Q1 · CAS 1·Top · you cite 27× · no mandatory fee</span></div>
+    <div class="tl" style="animation-delay:4.10s"><span class="p">→ save target</span>  <span class="o">— template, layout and citation style follow rank 1. Done.</span></div>
+  </div>
+  <p class="video-note">A recorded capture of this exact sequence replaces the animation slot when it is published.</p>
+</div></section>
+
+<section id="tutorial"><div class="wrap">
+  <p class="kick">Get started</p>
+  <h2>Your first project in five minutes</h2>
+  <p class="lede">Claudito ships with a guided tutorial: it tells you what to type, then checks that it actually happened. This is the shape of a first run.</p>
+  <ol class="steps">
+    <li>Open the terminal (PowerShell on Windows) and type <code>clt</code>. Claudito starts a session inside your folder.</li>
+    <li>Type <code>n</code> for a new project. Claudito creates the structure — <code>Project plan/</code>, <code>Documents/</code>, <code>references/</code> — everything in your folder.</li>
+    <li>Claudito suggests the next steps, such as your abstract in <code>Documents/abstract.txt</code>, and confirms the project now has a working abstract.</li>
+    <li>Type <code>harvest</code> with your topic. Claudito runs a mega-search across the publisher databases and downloads the papers into <code>references/</code>, organised by theme, with a BibTeX entry for each.</li>
+    <li>Type <code>plan</code> or <code>project</code> and the master document opens — one readable text file. Lines starting with <code>//</code> are private notes that never appear in the output.</li>
+    <li>Or type <code>write</code>: a clean writing interface opens — no need to save. When you close it, the LaTeX, PDF and Word files are built automatically.</li>
+    <li>Need slides, diagrams or translations? They come from the same master text — you can even work in English while your Chinese colleagues receive Chinese.</li>
+  </ol>
+</div></section>
+
+<section class="alt" id="charter"><div class="wrap">
+  <p class="kick">The charter, in short</p>
+  <h2>Models answer. Claudito acts. You decide.</h2>
+  <p class="lede">Claudito is not an AI agent: it never acts on its own and never writes the paper for you. The full promise is the <a href="ethics.html" style="color:var(--blue)">Manifesto — eight commitments, kept in code</a>.</p>
+  <div class="feat-grid">
+    <div class="feat"><h3>Local models by default</h3><p>Screening, classification and edit suggestions run on your own machine through Ollama — offline, at no cost. Optional own-key cloud models (Kimi, Claude) only answer screening questions: titles and abstracts, never full text. A model cannot run commands, call APIs or read your PDFs.</p></div>
+    <div class="feat"><h3>One-way by design</h3><p>There is no claudito cloud, no account system, no telemetry — this website has no counter and no cookies. Updates flow one way — from the release page to you — and nothing about you or your work is ever sent back. Team sync goes only to your own private GitLab/Gitee.</p></div>
+    <div class="feat"><h3>What leaves the machine</h3><p>Only metadata and abstracts, and only to the publisher APIs you asked to search. Full-text PDFs download only where your licence allows, and stay on your machine or your own private GitLab/Gitee. Your titles and abstracts never train anyone's model.</p></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <p class="kick">Why claudito exists</p>
+  <h2>The mechanical work is eating the research</h2>
+  <p class="lede">From our study of the full research cycle — <em>AI-Assisted Tools for Academic Researchers: A Full Automation Process</em> (pre-preview, 2026) — and the sources it documents:</p>
+  <div class="stats">
+    <div class="stat"><div class="n">US$1.1B</div><div class="l">a year — the estimated cost of reformatting papers for journals, paid in researchers' own time</div></div>
+    <div class="stat"><div class="n">63.4M</div><div class="l">hours absorbed by peer review in biomedicine alone, in a single year</div></div>
+    <div class="stat"><div class="n">+121%</div><div class="l">growth of Q1-journal papers 2010–2024, against +84% overall — the pressure to publish is real</div></div>
+    <div class="stat"><div class="n">58 / 85</div><div class="l">processes of the research cycle are mechanical and can be automated — the other 27 stay with the researcher</div></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="explainer"><b>Proof, not promises.</b> Every capability any competitor sells is a row in one table — 54 of them, grouped by the same topics you see above. Claudito is the only column without gaps, and every number names its source and edition: <a href="vs.html">see the table</a>.</div>
+</div></section>
+
+<section class="flush" style="padding-top:0"><div class="wrap">
+  <div class="banner">
+    <div class="txt">
+      <h3>Not ready to install? Try the Writer in your browser.</h3>
+      <p>The writing page built into claudito — type, click Cite, and it searches the literature for you. This is an online sample; the real Writer runs offline on your computer.</p>
+    </div>
+    <a class="btn light" href="https://pedrofariaeva.github.io/claudito-releases/writer/try.html">Open the Writer demo</a>
+  </div>
+  <div class="explainer" style="margin-top:14px"><b>Lab &amp; institutional setups.</b> Need claudito across internal lab computers, with controlled outputs to personal machines — through the CLI or a dedicated interface? <a href="mailto:997111@hainanu.edu.cn">Contact the owner</a> — setup like this is done together with you, not downloaded.</div>
+</div></section>
+
 <footer><div class="wrap">
-  <p><b>claudito</b> — academic research assistant · Free and open source</p>
-  <p><a href="https://github.com/Pedrofariaeva/claudito-releases/releases/latest">Latest release</a> · <a href="https://gitlab.com/Pedrofariaeva/claudito-releases">GitLab mirror</a> · Developed by Pedro Faria, Hainan University 海南大学</p>
-  <p class="kw">Claudito helps researchers with LaTeX document builds, BibTeX reference management, literature harvesting, systematic review organisation and academic project structure on Windows, macOS and Linux.</p>
+  <div class="top">
+    <div>
+      <p class="brand">claudito</p>
+      <p>100% free · proprietary source · EN · ZH · PT · <a href="ethics.html">Manifesto</a> · <a href="vs.html">vs the market</a></p>
+    </div>
+    <div>
+      <p><a href="https://github.com/Pedrofariaeva/claudito-releases/releases/latest">Latest release</a> · <a href="https://gitlab.com/Pedrofariaeva/claudito-releases">GitLab mirror</a> · <a href="wiki.html">Help wiki</a></p>
+      <p>Developed by Pedro Faria, Hainan University 海南大学</p>
+    </div>
+  </div>
+  <p class="kw">Claudito helps researchers with LaTeX document builds, BibTeX reference management, journal selection with CAS and JCR data, literature harvesting, systematic review organisation and academic project structure on Windows, macOS and Linux.</p>
 </div></footer>
 
 <script>
 (function(){
-  var bodyEl = document.getElementById('termBody');
-  if (!bodyEl) return;
-
-  var SCRIPT = [
-    {cmd:'clt'},
-    {out:[['claudito v2.11.49 — academic research assistant','dim'],
-          ['project: my-research · session started','dim']]},
-    {pause:900},
-    {cmd:'new project'},
-    {out:[['✓ created Project plan/   Documents/   references/   latex/','ok']]},
-    {pause:700},
-    {cmd:'harvest "fall detection elderly indoor" --from-year 2021'},
-    {out:[['✓ 314 papers → references/   (one BibTeX entry each)','ok']]},
-    {pause:700},
-    {cmd:'build'},
-    {out:[['✓ latex/build/main.pdf  — 24 pages, journal layout','ok'],
-          ['✓ latex/build/main.docx — same content, Word file','ok'],
-          ['  no LaTeX written, no formats touched — claudito did both','hi']]},
-    {pause:800},
-    {cmd:'writer'},
-    {out:[['✓ Writer open — write plain text, pick the journal, it formats','ok']]},
-    {pause:700},
-    {cmd:'presentation'},
-    {out:[['✓ latex/build/talk.pdf — slides from the same Project.txt','ok']]}
-  ];
-
-  var cursor = document.createElement('span');
-  cursor.className = 'cursor';
-
-  function addLine(cls){
-    var d = document.createElement('div');
-    d.className = 'tl' + (cls ? ' ' + cls : '');
-    bodyEl.appendChild(d);
-    return d;
-  }
-  function promptLine(){
-    var p = addLine();
-    var ps = document.createElement('span');
-    ps.className = 'prompt'; ps.textContent = '$ ';
-    var ts = document.createElement('span');
-    p.appendChild(ps); p.appendChild(ts); p.appendChild(cursor);
-    return ts;
-  }
-
-  var idx = 0;
-  function next(){
-    if (idx >= SCRIPT.length){
-      promptLine();
-      setTimeout(function(){ bodyEl.innerHTML = ''; idx = 0; next(); }, 6000);
-      return;
-    }
-    var step = SCRIPT[idx++];
-    if (step.pause){ setTimeout(next, step.pause); return; }
-    if (step.cmd){
-      var ts = promptLine(), i = 0;
-      (function tick(){
-        if (i < step.cmd.length){ ts.textContent += step.cmd[i++]; setTimeout(tick, 45 + Math.random()*60); }
-        else { cursor.remove(); setTimeout(next, 450); }
-      })();
-      return;
-    }
-    if (step.out){
-      (function printLine(j){
-        if (j >= step.out.length){ setTimeout(next, 350); return; }
-        addLine(step.out[j][1]).textContent = step.out[j][0];
-        setTimeout(function(){ printLine(j+1); }, 300);
-      })(0);
-    }
-  }
-
-  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced){
-    SCRIPT.forEach(function(step){
-      if (step.cmd) promptLine().textContent = step.cmd;
-      if (step.out) step.out.forEach(function(l){ addLine(l[1]).textContent = l[0]; });
-    });
-    cursor.remove();
-  } else {
-    next();
-  }
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) document.body.classList.add('still');
 })();
+</script>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = document.getElementById(b.getAttribute('data-target'));
+    if (!t) return;
+    var done = function(){ b.textContent = 'copied'; setTimeout(function(){ b.textContent = 'copy'; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t.textContent).then(done, done);
+    } else {
+      var r = document.createRange(); r.selectNodeContents(t);
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { document.execCommand('copy'); } catch(e){}
+      s.removeAllRanges(); done();
+    }
+  });
+});
 </script>
 
 </body>
