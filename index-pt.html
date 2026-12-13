@@ -127,9 +127,12 @@ section.alt .chips i{background:var(--card)}
 .term .p{color:var(--sky);font-weight:600}
 .term .o{color:#8fa6c2}
 .term .hl{color:#ffd28f}
-.term .tl{opacity:0;animation:tlIn .4s ease forwards}
-body.still .term .tl{animation:none!important;opacity:1!important}
-@keyframes tlIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.term .tl{opacity:1}
+.term.armed .tl{opacity:0}
+.term.armed.playing .tl{opacity:1}
+body.still .term .tl{animation:none!important;opacity:1!important;transform:none!important}
+.term .typecursor{display:inline-block;color:var(--sky);margin-left:2px;animation:cursorBlink .65s steps(1) infinite}
+@keyframes cursorBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
 .video-note{margin-top:14px;font-size:14px;color:var(--muted)}
 .video-note code{font-family:var(--mono);background:var(--blue-soft);padding:1px 6px;border-radius:4px;font-size:13px}
 
@@ -195,9 +198,9 @@ footer .brand{font-weight:700;color:#fff;font-size:17px}
   <div class="gifslot">
     <picture class="entrance-animation">
       <source media="(prefers-reduced-motion: reduce) and (max-width: 700px)" srcset="assets/claudito-entrance-mobile-poster.png" width="390" height="600">
-      <source media="(prefers-reduced-motion: reduce)" srcset="assets/claudito-entrance-poster.png" width="960" height="540">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/claudito-entrance-poster.png" width="960" height="270">
       <source media="(max-width: 700px)" srcset="assets/claudito-entrance-mobile-v8.gif" width="390" height="600">
-      <img src="assets/claudito-entrance-v8.gif" width="960" height="540" alt="Entrada do Claudito: seis cenas breves de um espaço de investigação local-first onde você mantém o comando." fetchpriority="high" decoding="async">
+      <img src="assets/claudito-entrance-desktop-v9.gif" width="960" height="270" alt="Entrada do Claudito: seis cenas breves de um espaço de investigação local-first onde você mantém o comando." fetchpriority="high" decoding="async">
     </picture>
   </div>
   <div class="byewall">
@@ -291,15 +294,15 @@ footer .brand{font-weight:700;color:#fff;font-size:17px}
   <p class="kick">Veja-o a correr</p>
   <h2>Os primeiros cinco minutos, tal como acontecem</h2>
   <p class="lede">A sequência abaixo é o fluxo de trabalho real, linha a linha. Cada linha escrita é um comando que pode repetir.</p>
-  <div class="term" role="img" aria-label="Sessão real do claudito: criar um projeto, largar o resumo, colher artigos, editar o documento-mestre, gerar PDF e Word, escolher a editora, guardar o alvo">
-    <div class="tl" style="animation-delay:0.25s"><span class="p">$ clt</span>  <span class="o">— O Claudito abre na sua pasta de investigação. Sem conta, sem registo.</span></div>
-    <div class="tl" style="animation-delay:0.80s"><span class="p">$ new project</span>  <span class="o">— estrutura: Project plan/ · Documents/ · references/ · citations.bib</span></div>
-    <div class="tl" style="animation-delay:1.35s"><span class="p">→ largue abstract.txt</span>  <span class="o">— "resumo registado — o projeto tem um cérebro de trabalho"</span></div>
-    <div class="tl" style="animation-delay:1.90s"><span class="p">$ harvest "accessibility audit building codes"</span>  <span class="o">— 500 bases de dados → os PDFs chegam triados, deduplicados, com BibTeX</span></div>
-    <div class="tl" style="animation-delay:2.45s"><span class="o">edite</span> <span class="p">Project plan/Project.txt</span>  <span class="o">— o seu artigo; as linhas // são notas privadas</span></div>
-    <div class="tl" style="animation-delay:3.00s"><span class="p">$ build</span>  <span class="o">— main.pdf · main.docx · main.tex — segundos, no seu CPU</span></div>
-    <div class="tl" style="animation-delay:3.55s"><span class="hl">Choose your publisher</span>  <span class="o">— os 20 mais adequados: Automation in Construction · JCR Q1 · CAS 1·Top · você cita 27× · sem taxa obrigatória</span></div>
-    <div class="tl" style="animation-delay:4.10s"><span class="p">→ save target</span>  <span class="o">— modelo, layout e estilo de citação seguem o nº 1. Feito.</span></div>
+  <div class="term" role="img" aria-label="Sessão real do claudito: criar um projeto, adicionar o resumo, colher artigos, escrever, escolher e guardar a editora, fechar o Write para gravar e gerar automaticamente">
+    <div class="tl" data-step="open" style="animation-delay:0.25s"><span class="p">$ clt</span>  <span class="o">— O Claudito abre na sua pasta de investigação. Sem conta, sem registo.</span></div>
+    <div class="tl" data-step="create" style="animation-delay:0.80s"><span class="p">$ n</span>  <span class="o">— novo projeto · Project plan/ · Documents/ · references/ · citations.bib</span></div>
+    <div class="tl" data-step="abstract" style="animation-delay:1.35s"><span class="p">→ Documents/abstract.txt</span>  <span class="o">— "resumo registado — o projeto tem um cérebro de trabalho"</span></div>
+    <div class="tl" data-step="harvest" style="animation-delay:1.90s"><span class="p">$ harvest "accessibility audit building codes"</span>  <span class="o">— 500 bases de dados → os PDFs chegam triados, deduplicados, com BibTeX</span></div>
+    <div class="tl" data-step="write" style="animation-delay:2.45s"><span class="p">$ write</span>  <span class="o">— edite Project plan/Project.txt · as linhas // são notas privadas</span></div>
+    <div class="tl" data-step="target" style="animation-delay:3.00s"><span class="hl">→ Choose your publisher</span>  <span class="o">— os 20 mais adequados: Automation in Construction · JCR Q1 · CAS 1·Top · você cita 27× · sem taxa obrigatória</span></div>
+    <div class="tl" data-step="save-target" style="animation-delay:3.55s"><span class="p">→ save target</span>  <span class="o">— modelo, layout e estilo de citação seguem o nº 1.</span></div>
+    <div class="tl" data-step="build" style="animation-delay:4.10s"><span class="p">→ feche o Write</span>  <span class="o">— gravação automática → main.pdf · main.docx · main.tex</span></div>
   </div>
   <p class="video-note">Uma captura gravada desta sequência exata substituirá a animação quando for publicada.</p>
 </div></section>
@@ -374,6 +377,60 @@ footer .brand{font-weight:700;color:#fff;font-size:17px}
 <script>
 (function(){
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) document.body.classList.add('still');
+})();
+</script>
+<script>
+(function(){
+  var term=document.querySelector('.term');
+  if(!term)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var timer=null,lines=Array.prototype.slice.call(term.querySelectorAll('.tl'));
+  lines.forEach(function(line){line._fullHTML=line.innerHTML;});
+  term.classList.add('armed');
+  function removeCursor(){var cursor=term.querySelector('.typecursor');if(cursor&&cursor.parentNode)cursor.parentNode.removeChild(cursor);}
+  function stop(){if(timer!==null){clearTimeout(timer);timer=null;}term.classList.remove('playing');removeCursor();}
+  function prepare(){
+    lines.forEach(function(line){
+      line.innerHTML=line._fullHTML;
+      var nodes=[],texts=[],walker=document.createTreeWalker(line,NodeFilter.SHOW_TEXT,null,false);
+      while(walker.nextNode()){nodes.push(walker.currentNode);texts.push(walker.currentNode.nodeValue);}
+      line._typingNodes=nodes;line._typingTexts=texts;
+      nodes.forEach(function(node){node.nodeValue='';});
+    });
+    removeCursor();
+  }
+  function typeLine(index){
+    if(index>=lines.length){timer=setTimeout(cycle,3000);return;}
+    var line=lines[index],nodes=line._typingNodes,texts=line._typingTexts,nodeIndex=0,charIndex=0;
+    removeCursor();
+    var cursor=document.createElement('span');
+    cursor.className='typecursor';
+    cursor.setAttribute('aria-hidden','true');
+    cursor.textContent='▍';
+    line.appendChild(cursor);
+    function tick(){
+      if(nodeIndex>=nodes.length){
+        if(index===lines.length-1){timer=setTimeout(cycle,3000);return;}
+        removeCursor();
+        timer=setTimeout(function(){typeLine(index+1);},180);
+        return;
+      }
+      var full=texts[nodeIndex];
+      if(!full){nodeIndex++;tick();return;}
+      charIndex++;
+      nodes[nodeIndex].nodeValue=full.slice(0,charIndex);
+      if(charIndex>=full.length){nodeIndex++;charIndex=0;}
+      var parent=nodes[Math.min(nodeIndex,nodes.length-1)].parentNode;
+      timer=setTimeout(tick,parent&&parent.classList.contains('p')?26:10);
+    }
+    tick();
+  }
+  function cycle(){stop();prepare();term.classList.add('playing');typeLine(0);}
+  function start(){if(timer===null)cycle();}
+  if('IntersectionObserver' in window){
+    var observer=new IntersectionObserver(function(entries){if(entries[0].isIntersecting)start();else stop();},{threshold:0.2});
+    observer.observe(term);
+  }else{start();}
 })();
 </script>
 <script>
